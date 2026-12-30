@@ -285,30 +285,94 @@ table.cal {
 .cal th.sun { color: var(--holiday); }
 .cal th.sat { color: var(--sat); }
 .cal td {
-  padding: 7px 1px;
-  height: 44px;
-  vertical-align: top;
+  padding: 2px;
+  height: 46px;
+  vertical-align: middle;
   font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink);
 }
 .cal td.empty { visibility: hidden; }
-.cal td.sun { color: var(--holiday); }
-.cal td.sat { color: var(--sat); }
-.cal td.off {
+.cal-day {
+  width: 100%;
+  height: 40px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  transition: all 0.14s ease;
+  user-select: none;
+}
+.cal-day:hover {
+  background: #efe9de;
+}
+.cal-day:active {
+  transform: scale(0.95);
+}
+.cal-day.sun { color: var(--holiday); }
+.cal-day.sat { color: var(--sat); }
+.cal-day.off {
   color: var(--holiday);
   font-weight: 600;
   background: var(--holiday-bg);
-  border-radius: 4px;
 }
-.cal td small {
+.cal-day small {
   display: block;
-  font-size: 9.5px;
-  line-height: 1.2;
+  font-size: 9px;
+  line-height: 1.15;
   margin-top: 2px;
   font-weight: 500;
   letter-spacing: -0.02em;
+}
+.cal-day.selected {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border-color: var(--ink);
+  font-weight: 600;
+}
+.cal-day.selected small {
+  color: var(--gold-soft);
+}
+.cal-day:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.cal-selected-bar {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cal-selected-bar strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.cal-clear {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--gold);
+  text-decoration: underline;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 /* Refined chips */
@@ -502,75 +566,82 @@ footer .en {
           <input type="text" id="role" name="role" placeholder="예: 회장, 부회장, 총무, 부장" required>
         </div>
 
-        <div class="cal-box" aria-label="2027년 2월 달력">
-          <div class="cal-head">
-            <p class="cal-title">2027년 2월</p>
-            <span class="cal-note">설 연휴 2.6(토) – 2.9(화)</span>
+        <fieldset style="margin-top: 28px;">
+          <legend><span class="num">03</span> 희망 날짜 <span class="hint">달력에서 중복 선택</span></legend>
+          <div class="cal-box" style="margin-top: 0;" aria-label="2027년 2월 달력 날짜 선택">
+            <div class="cal-head">
+              <p class="cal-title">2027년 2월</p>
+              <span class="cal-note">설 연휴 2.6(토) – 2.9(화)</span>
+            </div>
+            <table class="cal">
+              <thead>
+                <tr>
+                  <th class="sun" scope="col">일</th>
+                  <th scope="col">월</th>
+                  <th scope="col">화</th>
+                  <th scope="col">수</th>
+                  <th scope="col">목</th>
+                  <th scope="col">금</th>
+                  <th class="sat" scope="col">토</th>
+                </tr>
+              </thead>
+              <tbody id="calBody">
+                <tr>
+                  <td class="empty"></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-01" data-label="2/1(월)" aria-pressed="false">1</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-02" data-label="2/2(화)" aria-pressed="false">2</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-03" data-label="2/3(수)" aria-pressed="false">3</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-04" data-label="2/4(목)" aria-pressed="false">4</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-05" data-label="2/5(금)" aria-pressed="false">5</button></td>
+                  <td><button type="button" class="cal-day off" data-date="2027-02-06" data-label="2/6(토)" aria-pressed="false">6<small>연휴</small></button></td>
+                </tr>
+                <tr>
+                  <td><button type="button" class="cal-day off" data-date="2027-02-07" data-label="2/7(일)" aria-pressed="false">7<small>설날</small></button></td>
+                  <td><button type="button" class="cal-day off" data-date="2027-02-08" data-label="2/8(월)" aria-pressed="false">8<small>연휴</small></button></td>
+                  <td><button type="button" class="cal-day off" data-date="2027-02-09" data-label="2/9(화)" aria-pressed="false">9<small>대체</small></button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-10" data-label="2/10(수)" aria-pressed="false">10</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-11" data-label="2/11(목)" aria-pressed="false">11</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-12" data-label="2/12(금)" aria-pressed="false">12</button></td>
+                  <td><button type="button" class="cal-day sat" data-date="2027-02-13" data-label="2/13(토)" aria-pressed="false">13</button></td>
+                </tr>
+                <tr>
+                  <td><button type="button" class="cal-day sun" data-date="2027-02-14" data-label="2/14(일)" aria-pressed="false">14</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-15" data-label="2/15(월)" aria-pressed="false">15</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-16" data-label="2/16(화)" aria-pressed="false">16</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-17" data-label="2/17(수)" aria-pressed="false">17</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-18" data-label="2/18(목)" aria-pressed="false">18</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-19" data-label="2/19(금)" aria-pressed="false">19</button></td>
+                  <td><button type="button" class="cal-day sat" data-date="2027-02-20" data-label="2/20(토)" aria-pressed="false">20</button></td>
+                </tr>
+                <tr>
+                  <td><button type="button" class="cal-day sun" data-date="2027-02-21" data-label="2/21(일)" aria-pressed="false">21</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-22" data-label="2/22(월)" aria-pressed="false">22</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-23" data-label="2/23(화)" aria-pressed="false">23</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-24" data-label="2/24(수)" aria-pressed="false">24</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-25" data-label="2/25(목)" aria-pressed="false">25</button></td>
+                  <td><button type="button" class="cal-day" data-date="2027-02-26" data-label="2/26(금)" aria-pressed="false">26</button></td>
+                  <td><button type="button" class="cal-day sat" data-date="2027-02-27" data-label="2/27(토)" aria-pressed="false">27</button></td>
+                </tr>
+                <tr>
+                  <td><button type="button" class="cal-day sun" data-date="2027-02-28" data-label="2/28(일)" aria-pressed="false">28</button></td>
+                  <td class="empty"></td>
+                  <td class="empty"></td>
+                  <td class="empty"></td>
+                  <td class="empty"></td>
+                  <td class="empty"></td>
+                  <td class="empty"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="cal-selected-bar">
+              <span id="calSummary">날짜를 눌러 선택해 주세요</span>
+              <button type="button" class="cal-clear" id="calClear" hidden>선택 초기화</button>
+            </div>
           </div>
-          <table class="cal">
-            <thead>
-              <tr>
-                <th class="sun" scope="col">일</th>
-                <th scope="col">월</th>
-                <th scope="col">화</th>
-                <th scope="col">수</th>
-                <th scope="col">목</th>
-                <th scope="col">금</th>
-                <th class="sat" scope="col">토</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="empty"></td>
-                <td>1</td>
-                <td>2</td>
-                <td>3</td>
-                <td>4</td>
-                <td>5</td>
-                <td class="off">6<small>연휴</small></td>
-              </tr>
-              <tr>
-                <td class="off">7<small>설날</small></td>
-                <td class="off">8<small>연휴</small></td>
-                <td class="off">9<small>대체</small></td>
-                <td>10</td>
-                <td>11</td>
-                <td>12</td>
-                <td class="sat">13</td>
-              </tr>
-              <tr>
-                <td class="sun">14</td>
-                <td>15</td>
-                <td>16</td>
-                <td>17</td>
-                <td>18</td>
-                <td>19</td>
-                <td class="sat">20</td>
-              </tr>
-              <tr>
-                <td class="sun">21</td>
-                <td>22</td>
-                <td>23</td>
-                <td>24</td>
-                <td>25</td>
-                <td>26</td>
-                <td class="sat">27</td>
-              </tr>
-              <tr>
-                <td class="sun">28</td>
-                <td class="empty"></td>
-                <td class="empty"></td>
-                <td class="empty"></td>
-                <td class="empty"></td>
-                <td class="empty"></td>
-                <td class="empty"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        </fieldset>
 
         <fieldset>
-          <legend><span class="num">03</span> 희망 요일 <span class="hint">중복 선택 가능</span></legend>
+          <legend><span class="num">04</span> 희망 요일 <span class="hint">중복 선택 가능</span></legend>
           <div class="chips" id="days">
             <label class="chip"><input type="checkbox" name="days" value="월"><span>월</span></label>
             <label class="chip"><input type="checkbox" name="days" value="화"><span>화</span></label>
@@ -583,12 +654,12 @@ footer .en {
         </fieldset>
 
         <div class="field">
-          <label class="f" for="food"><span class="num">04</span> 좋아하는 음식</label>
+          <label class="f" for="food"><span class="num">05</span> 좋아하는 음식</label>
           <input type="text" id="food" name="food" placeholder="예: 삼겹살, 마라탕, 이자카야" required>
         </div>
 
         <fieldset>
-          <legend><span class="num">05</span> 주량</legend>
+          <legend><span class="num">06</span> 주량</legend>
           <div class="chips" id="drink">
             <label class="chip"><input type="radio" name="drink" value="안 마셔요"><span>안 마셔요</span></label>
             <label class="chip"><input type="radio" name="drink" value="아직 몰라요"><span>아직 몰라요</span></label>
@@ -620,6 +691,7 @@ const FORM_CONFIG = {
   fields: {
     name: '',
     role: '',
+    dates: '',
     days: '',
     food: '',
     drink: ''
@@ -634,8 +706,49 @@ const FORM_CONFIG = {
   const msgEl = byId('msg');
   const outEl = byId('outBox');
   const btnEl = byId('submitBtn');
+  const calSummaryEl = byId('calSummary');
+  const calClearEl = byId('calClear');
+  const calButtons = [...document.querySelectorAll('.cal-day')];
   const dayInputs = [...document.querySelectorAll('input[name="days"]')];
   const drinkInputs = [...document.querySelectorAll('input[name="drink"]')];
+  const selectedDates = new Set();
+
+  function renderCalSummary() {
+    const ordered = calButtons.filter(b => selectedDates.has(b.dataset.date));
+    if (!ordered.length) {
+      calSummaryEl.innerHTML = '날짜를 눌러 선택해 주세요';
+      calClearEl.hidden = true;
+      return;
+    }
+    const labels = ordered.map(b => b.dataset.label).join(', ');
+    calSummaryEl.innerHTML = `선택 <strong>${ordered.length}일</strong> · ${labels}`;
+    calClearEl.hidden = false;
+  }
+
+  calButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = btn.dataset.date;
+      if (selectedDates.has(d)) {
+        selectedDates.delete(d);
+        btn.classList.remove('selected');
+        btn.setAttribute('aria-pressed', 'false');
+      } else {
+        selectedDates.add(d);
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+      renderCalSummary();
+    });
+  });
+
+  calClearEl.addEventListener('click', () => {
+    selectedDates.clear();
+    calButtons.forEach(btn => {
+      btn.classList.remove('selected');
+      btn.setAttribute('aria-pressed', 'false');
+    });
+    renderCalSummary();
+  });
 
   function setMsg(text, kind) {
     msgEl.textContent = text;
@@ -647,12 +760,18 @@ const FORM_CONFIG = {
     const name = nameEl.value.trim();
     const role = roleEl.value.trim();
     const food = foodEl.value.trim();
+    const dates = calButtons.filter(b => selectedDates.has(b.dataset.date)).map(b => b.dataset.label);
     const days = dayInputs.filter(i => i.checked).map(i => i.value);
     const drink = drinkInputs.find(i => i.checked);
 
     if (!name || !role) {
       setMsg('이름과 직급을 입력해 주세요.', 'err');
       (!name ? nameEl : roleEl).focus();
+      return;
+    }
+    if (!dates.length) {
+      setMsg('달력에서 희망 날짜를 하나 이상 골라 주세요.', 'err');
+      calButtons[0].focus();
       return;
     }
     if (!days.length) {
@@ -669,44 +788,41 @@ const FORM_CONFIG = {
       return;
     }
 
-    const summary = `[제25대 학생자치회 성인 기념 모임 답장]
+    const summary = `[제25대 학생자치회 성인 기념 모임 응답]
 이름: ${name}
 직급: ${role}
+희망 날짜: ${dates.join(', ')}
 희망 요일: ${days.join(', ')}
 좋아하는 음식: ${food}
 주량: ${drink.value}`;
 
-    outEl.textContent = summary;
-    outEl.hidden = false;
-
     if (FORM_CONFIG.actionUrl && FORM_CONFIG.fields.name) {
       btnEl.disabled = true;
-      btnEl.textContent = '저장하는 중...';
+      btnEl.textContent = '제출하는 중...';
       try {
         const fd = new FormData();
         fd.append(FORM_CONFIG.fields.name, name);
         fd.append(FORM_CONFIG.fields.role, role);
+        if (FORM_CONFIG.fields.dates) fd.append(FORM_CONFIG.fields.dates, dates.join(', '));
         days.forEach(d => fd.append(FORM_CONFIG.fields.days, d));
         fd.append(FORM_CONFIG.fields.food, food);
         fd.append(FORM_CONFIG.fields.drink, drink.value);
         await fetch(FORM_CONFIG.actionUrl, { method: 'POST', mode: 'no-cors', body: fd });
         setMsg('응답이 접수되었습니다. 곧 다시 만나요!', 'ok');
         btnEl.textContent = '응답 완료';
+        outEl.hidden = true;
         return;
       } catch {
         btnEl.disabled = false;
         btnEl.textContent = '응답 제출하기';
-        setMsg('자동 전송에 실패했어요. 아래 글을 복사해 보내 주세요.', 'err');
+        setMsg('전송에 실패했어요. 잠시 후 다시 시도해 주세요.', 'err');
         return;
       }
     }
 
-    try {
-      await navigator.clipboard.writeText(summary);
-      setMsg('답장이 복사됐어요! 초대한 사람에게 붙여넣어 보내 주세요.', 'ok');
-    } catch {
-      setMsg('아래 답장을 길게 눌러 복사해서 보내 주세요.', 'ok');
-    }
+    outEl.textContent = summary;
+    outEl.hidden = false;
+    setMsg('자동 저장 시트 연결 전이라 아래에 응답이 표시됩니다. 연결이 완료되면 제출 버튼만으로 자동 저장돼요.', 'ok');
   });
 })();
 </script>
